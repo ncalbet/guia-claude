@@ -80,8 +80,9 @@ h1{font-family:var(--titol);font-weight:400;font-size:clamp(56px,10vw,124px);lin
 .checklist .entra{align-self:center;margin-top:0;white-space:nowrap}
 .checklist:hover .entra,.checklist:focus-visible .entra{background:var(--vermell)}
 
-/* El vídeo de les quatre funcions, a sobre dels tornejos */
-.video{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);align-items:center;gap:clamp(16px,2.4vw,28px);margin:0 0 28px;text-align:left;
+/* Els dos vídeos, l'un al costat de l'altre, a sobre dels tornejos: a cada targeta, el vídeo a dalt i el text a sota */
+.videos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;margin:0 0 28px;align-items:stretch}
+.video{display:grid;grid-template-columns:minmax(0,1fr);align-content:start;gap:clamp(12px,1.6vw,18px);margin:0;text-align:left;
   background:var(--paper);color:var(--tinta);border:4px solid var(--tinta);border-left-width:14px;border-left-color:var(--verd);
   border-radius:14px;box-shadow:8px 8px 0 var(--tinta);padding:16px clamp(16px,2.4vw,26px)}
 .video video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#fbf7ee;border:3px solid var(--tinta);border-radius:10px}
@@ -92,7 +93,7 @@ h1{font-family:var(--titol);font-weight:400;font-size:clamp(56px,10vw,124px);lin
 
 @media (max-width:900px){
   .tornejos{grid-template-columns:1fr;max-width:600px;margin:0 auto}
-  .video{grid-template-columns:1fr;max-width:600px;margin:0 auto 28px}
+  .videos{grid-template-columns:1fr;max-width:600px;margin:0 auto 28px}
   .checklist{max-width:600px;margin:28px auto 0;display:grid;grid-template-columns:auto 1fr;align-items:start;column-gap:14px;row-gap:12px}
   .checklist .ck-ic{font-size:40px}
   .checklist .entra{grid-column:2;justify-self:start}
@@ -140,17 +141,31 @@ h1{font-family:var(--titol);font-weight:400;font-size:clamp(56px,10vw,124px);lin
   <p class="sub">Tres guies, de l'app d'escriptori al terminal. A cadascuna superes 7 proves i aconsegueixes les 7 boles de drac.</p>
   <p class="cal">Per a totes tres cal un <b>pla de pagament de Claude</b>: el Pro o un de superior.</p>
 
-  <section class="video" aria-labelledby="video-titol">
-    <video controls preload="none" playsinline poster="video/quatre-funcions-docent.jpg">
-      <source src="video/quatre-funcions-docent.mp4" type="video/mp4">
-      <a href="video/quatre-funcions-docent.mp4">Baixa el vídeo</a>
-    </video>
-    <div>
-      <span class="num">Vídeo · 1 min 38 s</span>
-      <h2 id="video-titol">Les quatre funcions del docent</h2>
-      <p>Què pot fer Claude per tu quan planifiques, implementes, avalues i coordines, explicat amb dibuixos.</p>
-    </div>
-  </section>
+  <div class="videos">
+    <section class="video" aria-labelledby="video-explicada-titol">
+      <video controls preload="none" playsinline poster="video/la-ia-explicada.jpg">
+        <source src="video/la-ia-explicada.mp4" type="video/mp4">
+        <a href="video/la-ia-explicada.mp4">Baixa el vídeo</a>
+      </video>
+      <div>
+        <span class="num">Vídeo · 3 min 10 s</span>
+        <h2 id="video-explicada-titol">La IA, explicada</h2>
+        <p>Què és la IA, què pot fer per tu, com es fa servir i quins models hi ha, explicat amb dibuixos.</p>
+      </div>
+    </section>
+
+    <section class="video" aria-labelledby="video-titol">
+      <video controls preload="none" playsinline poster="video/quatre-funcions-docent.jpg">
+        <source src="video/quatre-funcions-docent.mp4" type="video/mp4">
+        <a href="video/quatre-funcions-docent.mp4">Baixa el vídeo</a>
+      </video>
+      <div>
+        <span class="num">Vídeo · 1 min 38 s</span>
+        <h2 id="video-titol">Les quatre funcions del docent</h2>
+        <p>Què pot fer Claude per tu quan planifiques, implementes, avalues i coordines, explicat amb dibuixos.</p>
+      </div>
+    </section>
+  </div>
 
   <div class="tornejos">
     <a class="torneig t1" href="docents/">
@@ -185,30 +200,6 @@ h1{font-family:var(--titol);font-weight:400;font-size:clamp(56px,10vw,124px);lin
     </div>
     <span class="entra">Obre-la ▶</span>
   </a>
-
-  <section class="video" aria-labelledby="video-explicada-titol" style="margin-top:28px">
-    <video controls preload="none" playsinline poster="video/la-ia-explicada-prova.jpg">
-      <source src="video/la-ia-explicada-prova.mp4" type="video/mp4">
-      <a href="video/la-ia-explicada-prova.mp4">Baixa el vídeo</a>
-    </video>
-    <div>
-      <span class="num">Vídeo en prova · sense veu · 3 min 6 s</span>
-      <h2 id="video-explicada-titol">La IA, explicada</h2>
-      <p>Què és la IA, què pot fer per tu, com es fa servir i quins models hi ha. Encara no té veu, i els dibuixos van al ritme que tindrà.</p>
-    </div>
-  </section>
-
-  <section class="video" aria-labelledby="video-prova-titol" style="margin-top:28px">
-    <video controls preload="none" playsinline poster="video/que-es-la-ia-prova.jpg">
-      <source src="video/que-es-la-ia-prova.mp4" type="video/mp4">
-      <a href="video/que-es-la-ia-prova.mp4">Baixa el vídeo</a>
-    </video>
-    <div>
-      <span class="num">Vídeo en prova · sense veu · 1 min 12 s</span>
-      <h2 id="video-prova-titol">Què és la IA (i per què et necessita)</h2>
-      <p>Primer vídeo de la sèrie «La IA, explicada». Encara no té veu, i els dibuixos van al ritme que tindrà.</p>
-    </div>
-  </section>
 
   <p class="peu">Comprovades amb la documentació oficial de Claude l'octubre de 2026. Claude s'actualitza sovint: algun text de pantalla pot canviar.</p>
   <p class="peu">Les guies compten les visites amb Umami, que no fa servir galetes ni desa l'adreça IP. Les dades es guarden a la Unió Europea.</p>
