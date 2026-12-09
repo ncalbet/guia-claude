@@ -80,8 +80,8 @@ h1{font-family:var(--titol);font-weight:400;font-size:clamp(56px,10vw,124px);lin
 .checklist .entra{align-self:center;margin-top:0;white-space:nowrap}
 .checklist:hover .entra,.checklist:focus-visible .entra{background:var(--vermell)}
 
-/* Els dos vídeos, l'un al costat de l'altre, a sobre dels tornejos: a cada targeta, el vídeo a dalt i el text a sota */
-.videos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;margin:0 0 28px;align-items:stretch}
+/* Els tres vídeos, l'un al costat de l'altre (com els tres tornejos), a sobre dels tornejos: a cada targeta, el vídeo a dalt i el text a sota */
+.videos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin:0 0 28px;align-items:stretch}
 .video{display:grid;grid-template-columns:minmax(0,1fr);align-content:start;gap:clamp(12px,1.6vw,18px);margin:0;text-align:left;
   background:var(--paper);color:var(--tinta);border:4px solid var(--tinta);border-left-width:14px;border-left-color:var(--verd);
   border-radius:14px;box-shadow:8px 8px 0 var(--tinta);padding:16px clamp(16px,2.4vw,26px)}
@@ -151,6 +151,18 @@ h1{font-family:var(--titol);font-weight:400;font-size:clamp(56px,10vw,124px);lin
         <span class="num">Vídeo · 3 min 6 s</span>
         <h2 id="video-explicada-titol">La IA, explicada</h2>
         <p>Què és la IA, què pot fer per tu, com es fa servir i quins models hi ha, explicat amb dibuixos.</p>
+      </div>
+    </section>
+
+    <section class="video" aria-labelledby="video-connectada-titol">
+      <video controls preload="none" playsinline poster="video/la-ia-connectada.jpg">
+        <source src="video/la-ia-connectada.mp4" type="video/mp4">
+        <a href="video/la-ia-connectada.mp4">Baixa el vídeo</a>
+      </video>
+      <div>
+        <span class="num">Vídeo · 2 min 29 s</span>
+        <h2 id="video-connectada-titol">La IA, connectada</h2>
+        <p>Com entra la IA als serveis que ja fas servir i quins serveis et munta perquè el que et fa arribi a altra gent, explicat amb dibuixos.</p>
       </div>
     </section>
 
